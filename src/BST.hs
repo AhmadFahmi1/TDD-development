@@ -78,7 +78,9 @@ displayTree = go 0
       ++ go (n+4) l
 
 rotateLeft, rotateRight :: BST k v -> BST k v
-rotateLeft  = error "TODO: rotateLeft"
+rotateLeft (Node a x vx (Node b y vy c)) =
+  Node (Node a x vx b) y vy c
+rotateLeft t = t
 rotateRight = error "TODO: rotateRight"
 
 countIf :: (v -> Bool) -> BST k v -> Int

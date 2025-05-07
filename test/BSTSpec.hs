@@ -127,7 +127,6 @@ grp_displayTree = testGroup "displayTree"
   ]
 
 
-
 grp_rotateLeft :: TestTree
 grp_rotateLeft = testGroup "rotateLeft"
   [ testCase "rotateLeft preserves inOrder sequence" $
