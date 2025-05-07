@@ -33,6 +33,7 @@ tests = testGroup "BST"
   , grp_displayTree
   , grp_rotateLeft
   , grp_rotateRight
+  , grp_countIf
 
 
   ]
@@ -147,4 +148,22 @@ grp_rotateRight = testGroup "rotateRight"
 
   , testCase "rotateRight no‑op with leaf" $
       rotateRight (insert 1 () empty) @?= insert 1 () empty
+  ]
+
+----------------------------------------------------------------------
+-- countIf
+----------------------------------------------------------------------
+
+grp_countIf :: TestTree
+grp_countIf = testGroup "countIf"
+  [ testCase "predicate matches two" $
+      let t = foldr (uncurry insert) empty [(1,5),(2,8),(3,10)]
+      in  countIf (>6) t @?= 2
+
+  , testCase "none match" $
+      countIf (>100) (insert 1 1 empty) @?= 0
+
+  , testCase "### BEGIN TEST - all match" $
+      let t = foldr (uncurry insert) empty [(1,5),(2,8)]
+      in  countIf (const True) t @?= 2
   ]
