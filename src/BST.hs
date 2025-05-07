@@ -107,5 +107,6 @@ isBST = go Nothing Nothing
 
 
 height :: BST k v -> Int
-height _ = 0
+height Empty = 0
+height (Node l _ _ r) = max (height l) (height r)
 
