@@ -88,6 +88,19 @@ grp_fromToList = testGroup "fromList / toList"
       size (fromList [(1,'a'),(2,'b')]) @?= 2
   ]
 
+grp_countIf = testGroup "countIf"
+  [ testCase "predicate true for two" $
+      let d = fromList [(1,5),(2,8),(3,10)]
+      in  countIf (>6) d @?= 2
+
+  , testCase "none satisfy" $
+      countIf (>100) (insert 1 1 empty) @?= 0
+
+  , testCase "### BEGIN TEST - all satisfy" $
+      let d = fromList [(1,5),(2,8)]
+      in  countIf (const True) d @?= 2
+  ]
+
 
 tests :: TestTree
-tests = testGroup "Dictionary" [ grp_empty , grp_insert , grp_lookup , grp_delete , grp_size , grp_fromToList]
+tests = testGroup "Dictionary" [ grp_empty , grp_insert , grp_lookup , grp_delete , grp_size , grp_fromToList , grp_countIf]

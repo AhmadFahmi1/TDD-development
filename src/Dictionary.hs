@@ -42,4 +42,4 @@ toList :: Dictionary k v -> [(k,v)]
 toList (Dict t) = B.inOrder t
 
 countIf :: (v -> Bool) -> Dictionary k v -> Int
-countIf _ _ = 0
+countIf p (Dict t) = 1 + B.countIf p t
