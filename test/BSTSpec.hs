@@ -4,6 +4,7 @@ module BSTSpec (tests) where
 import Prelude hiding (lookup)
 import Test.Tasty
 import Test.Tasty.HUnit
+import Test.Tasty.QuickCheck
 import BST
 
 
@@ -26,6 +27,7 @@ tests = testGroup "BST"
   , grp_insert
   , grp_lookup
   , grp_delete
+  , grp_inOrder
 
   ]
 
@@ -77,4 +79,19 @@ grp_delete = testGroup "delete"
   , testCase "delete node with two children keeps BST property" $
       let t0 = foldr (uncurry insert) empty [(2,'b'),(1,'a'),(3,'c')]
       in  isBST (delete 2 t0) @? "broken BST property"
+  ]
+
+grp_inOrder :: TestTree
+grp_inOrder = testGroup "inOrder"
+  [ testCase "ascending order" $
+      let t = foldr (uncurry insert) empty [(2,()),(1,()),(3,())]
+      in  map fst (inOrder t) @?= [1,2,3]
+
+  , testProperty "### BEGIN TEST - inOrder length <= node count" $
+      \(xs :: [(Int,Char)]) ->
+        let t = foldr (uncurry insert) empty xs
+        in  length (inOrder t) <= length xs
+
+  , testCase "### BEGIN TEST - inOrder empty list property" $
+      inOrder (empty :: BST Int Char) @?= []
   ]
