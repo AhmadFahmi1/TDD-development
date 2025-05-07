@@ -20,5 +20,20 @@ grp_empty = testGroup "empty"
       toList (empty :: Dictionary Int Int) @?= []
   ]
 
+grp_insert = testGroup "insert"
+  [ testCase "insert then lookup" $
+      let d = insert "x" 1 empty
+      in  lookup "x" d @?= Just 1
+
+  , testCase "overwrite" $
+      let d = insert 1 'b' $ insert 1 'a' empty
+      in  lookup 1 d @?= Just 'b'
+
+  , testCase "### BEGIN TEST - size++" $
+      let d0 = empty
+          d1 = insert 1 () d0
+      in  size d1 @?= 1
+  ]
+
 tests :: TestTree
-tests = testGroup "Dictionary" [ grp_empty ]
+tests = testGroup "Dictionary" [ grp_empty , grp_insert ]

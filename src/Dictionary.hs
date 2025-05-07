@@ -24,19 +24,20 @@ insert :: Ord k => k -> v -> Dictionary k v -> Dictionary k v
 insert _ _ _ = error "Dict.insert – stub"
 
 lookup :: Ord k => k -> Dictionary k v -> Maybe v
-lookup _ _ = error "Dict.lookup – stub"
+lookup k (Dict t) = B.lookup k t
 
 delete :: Ord k => k -> Dictionary k v -> Dictionary k v
 delete _ _ = error "Dict.delete – stub"
 
 size :: Dictionary k v -> Int
-size _ = 0
+size (Dict t) = length (B.inOrder t)
+
 
 fromList :: Ord k => [(k,v)] -> Dictionary k v
 fromList _ = error "Dict.fromList – stub"
 
 toList :: Dictionary k v -> [(k,v)]
-toList _ = []
+toList (Dict t) = B.inOrder t
 
 countIf :: (v -> Bool) -> Dictionary k v -> Int
 countIf _ _ = 0
