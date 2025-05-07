@@ -6,6 +6,7 @@ import Test.Tasty
 import Test.Tasty.HUnit
 import Test.Tasty.QuickCheck
 import BST
+import Data.List (isPrefixOf)
 
 
 grp_empty :: TestTree

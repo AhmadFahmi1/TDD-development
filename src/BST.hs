@@ -15,6 +15,7 @@ import Prelude
   , (==), (<), (>), (++), replicate, unlines, map, otherwise
   )
 
+
 data BST k v
   = Empty
   | Node (BST k v) k v (BST k v)
@@ -68,7 +69,8 @@ displayEntries =
   unlines . map (\(k,v) -> show k ++ " -> " ++ show v) . inOrder
 
 displayTree :: (Show k, Show v) => BST k v -> String
-displayTree = error "TODO: displayTree"
+displayTree (Node _ k v _) = show k ++ " " ++ show v ++ "\n"
+displayTree Empty = ""
 
 rotateLeft, rotateRight :: BST k v -> BST k v
 rotateLeft  = error "TODO: rotateLeft"
