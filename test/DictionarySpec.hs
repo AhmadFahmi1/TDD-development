@@ -35,5 +35,18 @@ grp_insert = testGroup "insert"
       in  size d1 @?= 1
   ]
 
+grp_lookup = testGroup "lookup"
+  [ testCase "missing key" $
+      lookup "zzz" (insert "x" 1 empty) @?= Nothing
+
+  , testCase "### BEGIN TEST - multiple keys" $
+      let d = foldr (uncurry insert) empty [(1,'a'),(2,'b')]
+      in  lookup 2 d @?= Just 'b'
+
+  , testCase "### BEGIN TEST - polymorphic keys" $
+      let d = insert (1,2) "tuple" empty
+      in  lookup (1,2) d @?= Just "tuple"
+  ]
+
 tests :: TestTree
-tests = testGroup "Dictionary" [ grp_empty , grp_insert ]
+tests = testGroup "Dictionary" [ grp_empty , grp_insert , grp_lookup]
