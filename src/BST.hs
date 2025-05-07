@@ -82,7 +82,7 @@ rotateLeft (Node a x vx (Node b y vy c)) =
   Node (Node a x vx b) y vy c
 rotateLeft t = t
 rotateRight (Node (Node a x vx b) y vy c) =
-  Node a y vy (Node b x vx c)
+  Node a x vx (Node b y vy c)
 rotateRight t = t
 
 countIf :: (v -> Bool) -> BST k v -> Int
