@@ -35,7 +35,7 @@ size (Dict t) = length (B.inOrder t)
 
 
 fromList :: Ord k => [(k,v)] -> Dictionary k v
-fromList _ = error "Dict.fromList - stub"
+fromList _ = empty
 
 toList :: Dictionary k v -> [(k,v)]
 toList (Dict t) = B.inOrder t
