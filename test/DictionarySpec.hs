@@ -61,6 +61,19 @@ grp_delete = testGroup "delete"
           d1 = delete 1 d0
       in  lookup 2 d1 @?= Just 'b'
   ]
+grp_size = testGroup "size"
+  [ testCase "size matches insert count" $
+      let d = foldr (uncurry insert) empty [(1,()),(2,())]
+      in  size d @?= 2
+
+  , testCase "### BEGIN TEST - size after overwrite" $
+      let d = insert 1 'b' $ insert 1 'a' empty
+      in  size d @?= 1
+
+  , testCase "### BEGIN TEST - size zero after deletes" $
+      let d = insert 1 () empty
+      in  size (delete 1 d) @?= 0
+  ]
 
 tests :: TestTree
-tests = testGroup "Dictionary" [ grp_empty , grp_insert , grp_lookup , grp_delete ]
+tests = testGroup "Dictionary" [ grp_empty , grp_insert , grp_lookup , grp_delete , grp_size]
