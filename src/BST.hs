@@ -9,12 +9,12 @@ module BST
   ) where
 
 import Prelude
-  ( Show(..), Eq(..), Ord(..)
-  , Bool(..), Int, String
-  , Num(..), (.) , Maybe(..) , error
-  , (==), (<), (>), (++), replicate, unlines, map, otherwise
-  )
-
+   ( Show(..), Eq(..), Ord(..)
+   , Bool(..), Int, String
+   , Num(..), (.), error
+   , Maybe(..), otherwise
+   , (++) , (+), replicate, unlines, map, all, (&&)
+   )
 
 data BST k v
   = Empty
@@ -85,16 +85,21 @@ rotateRight (Node (Node a x vx b) y vy c) =
   Node a x vx (Node b y vy c)
 rotateRight t = t
 
+
 countIf :: (v -> Bool) -> BST k v -> Int
 countIf _ Empty = 0
 countIf p (Node l _ v r) =
     (if p v then 1 else 0)
-   countIf p l
-   countIf p r
+  + countIf p l
+  + countIf p r
 
 
 isBST :: Ord k => BST k v -> Bool
-isBST = error "TODO: isBST"
+isBST Empty = True
+isBST (Node l k _ r) =
+     all (\(k',_) -> k' < k) (inOrder l)
+  && all (\(k',_) -> k' > k) (inOrder r)
+
 
 height :: BST k v -> Int
 height = error "TODO: height"
