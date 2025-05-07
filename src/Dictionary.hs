@@ -28,14 +28,14 @@ lookup :: Ord k => k -> Dictionary k v -> Maybe v
 lookup k (Dict t) = B.lookup k t
 
 delete :: Ord k => k -> Dictionary k v -> Dictionary k v
-delete _ d = d
+delete k (Dict t) = Dict (B.delete k t)
 
 size :: Dictionary k v -> Int
 size (Dict t) = length (B.inOrder t)
 
 
 fromList :: Ord k => [(k,v)] -> Dictionary k v
-fromList _ = error "Dict.fromList – stub"
+fromList _ = error "Dict.fromList - stub"
 
 toList :: Dictionary k v -> [(k,v)]
 toList (Dict t) = B.inOrder t
