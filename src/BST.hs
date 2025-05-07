@@ -42,8 +42,23 @@ lookup key (Node l k' v' r)
   | otherwise    = Just v'
 
 delete :: Ord k => k -> BST k v -> BST k v
-delete = error "TODO: delete"
+delete _ Empty = Empty
+delete k (Node l k' v' r)
+  | k < k'    = Node (delete k l) k' v' r
+  | k > k'    = Node l k' v' (delete k r)
+  | otherwise = fuse l r
 
+  where
+    fuse Empty t' = t'
+    fuse t' Empty = t'
+    fuse t1 t2    =
+      let (kmin, vmin, t2') = extractMin t2
+      in  Node t1 kmin vmin t2'
+
+    extractMin (Node Empty kx vx rx) = (kx, vx, rx)
+    extractMin (Node lx    kx vx rx) =
+      let (km, vm, lx') = extractMin lx
+      in  (km, vm, Node lx' kx vx rx)
 inOrder :: BST k v -> [(k,v)]
 inOrder = error "TODO: inOrder"
 
