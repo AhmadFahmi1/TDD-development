@@ -1,8 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module LogWriter (tap) where
 
-import           Data.Time  (getCurrentTime)
-import           System.IO  (appendFile)
+import Data.Time  (getCurrentTime)
+import System.IO  (appendFile)
 
 logFile :: FilePath
 logFile = "test-log.txt"

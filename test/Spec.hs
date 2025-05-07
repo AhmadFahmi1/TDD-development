@@ -9,8 +9,8 @@ import qualified DictionaryProps
 
 main :: IO ()
 main = do
-  hSetEncoding stdout utf8   -- Windows console fix
-  hSetEncoding stderr utf8
+  hSetEncoding stdout  utf8
+  hSetEncoding stderr  utf8
   defaultMain $
     testGroup "all-tests"
       [ BSTSpec.tests

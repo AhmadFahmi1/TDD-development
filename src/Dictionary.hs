@@ -13,30 +13,21 @@ import Prelude
 
 import qualified BST as B
 
--- | Abstract dictionary (BST wrapper, but callers can’t see that).
 newtype Dictionary k v = Dict (B.BST k v)
   deriving (Show, Eq)
 
-empty :: Dictionary k v
-empty = Dict B.empty
-
+empty :: Dictionary k v                           ; empty = Dict (error "BST.empty")
 insert :: Ord k => k -> v -> Dictionary k v -> Dictionary k v
-insert k v (Dict t) = Dict (B.insert k v t)
-
+insert _ _ _ = error "Dict.insert – stub"
 lookup :: Ord k => k -> Dictionary k v -> Maybe v
-lookup k (Dict t) = B.lookup k t
-
+lookup _ _ = error "Dict.lookup – stub"
 delete :: Ord k => k -> Dictionary k v -> Dictionary k v
-delete k (Dict t) = Dict (B.delete k t)
-
+delete _ _ = error "Dict.delete – stub"
 size :: Dictionary k v -> Int
-size (Dict t) = length (B.inOrder t)
-
+size _ = 0
 fromList :: Ord k => [(k,v)] -> Dictionary k v
-fromList = foldl (\d (k,v) -> insert k v d) empty
-
+fromList _ = error "Dict.fromList – stub"
 toList :: Dictionary k v -> [(k,v)]
-toList (Dict t) = B.inOrder t
-
+toList _ = []
 countIf :: (v -> Bool) -> Dictionary k v -> Int
-countIf p (Dict t) = B.countIf p t
+countIf _ _ = 0
