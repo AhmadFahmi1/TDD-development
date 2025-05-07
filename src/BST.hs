@@ -23,16 +23,16 @@ data BST k v
 empty :: BST k v
 empty = Empty
 
--- | Insert a key/value pair.  Overwrites on duplicate keys.
+
 insert :: Ord k => k -> v -> BST k v -> BST k v
 insert k v Empty
   = Node Empty k v Empty
 insert k v (Node l k' v' r)
   | k <  k'    = Node (insert k v l) k' v' r
   | k >  k'    = Node l k' v' (insert k v r)
-  | otherwise  = Node l k  v  r    -- overwrite value on equal key
+  | otherwise  = Node l k  v  r 
 
--- | Look up a key in the tree.
+
 lookup :: Ord k => k -> BST k v -> Maybe v
 lookup _ Empty
   = Nothing

@@ -25,6 +25,8 @@ tests = testGroup "BST"
   [ grp_empty
   , grp_insert
   , grp_lookup
+  , grp_delete
+
   ]
 
 
@@ -61,4 +63,18 @@ grp_lookup = testGroup "lookup"
 
   , testCase "missing key" $
       lookup 99 (insert 1 () empty) @?= Nothing
+  ]
+
+grp_delete :: TestTree
+grp_delete = testGroup "delete"
+  [ testCase "delete leaf" $
+      let t  = insert 1 () empty
+      in  lookup 1 (delete 1 t) @?= Nothing
+
+  , testCase "delete node with one child" $
+      let t0 = foldr (uncurry insert) empty [(2,'b'),(1,'a')]
+      in  length (inOrder (delete 1 t0)) @?= 1
+  , testCase "delete node with two children keeps BST property" $
+      let t0 = foldr (uncurry insert) empty [(2,'b'),(1,'a'),(3,'c')]
+      in  isBST (delete 2 t0) @? "broken BST property"
   ]
