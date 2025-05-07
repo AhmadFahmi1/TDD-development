@@ -24,9 +24,9 @@ empty = Empty
 insert :: Ord k => k -> v -> BST k v -> BST k v
 insert k v Empty = Node Empty k v Empty
 insert k v (Node l k' v' r)
-  | k < k'    = Node (insert k v l) k' v' r
-  | otherwise = Node l k' v' r
-
+  | k < k' = Node (insert k v l) k' v' r
+  | k > k' = Node l k' v' (insert k v r)
+  | otherwise = Node l k  v  r   
 lookup :: Ord k => k -> BST k v -> Maybe v
 lookup _ _ = Nothing
 
