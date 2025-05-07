@@ -48,5 +48,19 @@ grp_lookup = testGroup "lookup"
       in  lookup (1,2) d @?= Just "tuple"
   ]
 
+grp_delete = testGroup "delete"
+  [ testCase "delete existing" $
+      let d0 = insert 1 () empty
+      in  size (delete 1 d0) @?= 0
+
+  , testCase "delete missing" $
+      delete 42 (empty :: Dictionary Int ()) @?= empty
+
+  , testCase "### BEGIN TEST - delete keeps rest intact" $
+      let d0 = foldr (uncurry insert) empty [(1,'a'),(2,'b')]
+          d1 = delete 1 d0
+      in  lookup 2 d1 @?= Just 'b'
+  ]
+
 tests :: TestTree
-tests = testGroup "Dictionary" [ grp_empty , grp_insert , grp_lookup]
+tests = testGroup "Dictionary" [ grp_empty , grp_insert , grp_lookup , grp_delete ]
