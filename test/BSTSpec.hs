@@ -32,6 +32,7 @@ tests = testGroup "BST"
   , grp_displayEntries
   , grp_displayTree
   , grp_rotateLeft
+  , grp_rotateRight
 
 
   ]
@@ -135,4 +136,15 @@ grp_rotateLeft = testGroup "rotateLeft"
 
   , testCase "rotateLeft no‑op with leaf" $
       rotateLeft (insert 1 () empty) @?= insert 1 () empty
+  ]
+
+
+grp_rotateRight :: TestTree
+grp_rotateRight = testGroup "rotateRight"
+  [ testCase "rotateRight preserves inOrder sequence" $
+      let t = foldr (uncurry insert) empty [(3,'c'),(2,'b'),(1,'a')]
+      in  inOrder t @?= inOrder (rotateRight t)
+
+  , testCase "rotateRight no‑op with leaf" $
+      rotateRight (insert 1 () empty) @?= insert 1 () empty
   ]
