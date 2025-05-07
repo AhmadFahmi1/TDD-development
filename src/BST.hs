@@ -64,7 +64,8 @@ inOrder Empty = []
 inOrder (Node l k v r) = inOrder l ++ [(k,v)] ++ inOrder r
 
 displayEntries :: (Show k, Show v) => BST k v -> String
-displayEntries _ = "TODO\n"
+displayEntries =
+  unlines . map (\(k,v) -> show k ++ " - " ++ show v) . inOrder
 
 displayTree :: (Show k, Show v) => BST k v -> String
 displayTree = error "TODO: displayTree"
