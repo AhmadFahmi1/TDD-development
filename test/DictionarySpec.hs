@@ -75,5 +75,19 @@ grp_size = testGroup "size"
       in  size (delete 1 d) @?= 0
   ]
 
+grp_fromToList = testGroup "fromList / toList"
+  [ testCase "round trip" $
+      let xs = [(1,'a'),(2,'b')]
+      in  toList (fromList xs) @?= xs
+
+  , testCase "duplicates last-one-wins" $
+      let xs = [(1,'a'),(1,'b')]
+      in  lookup 1 (fromList xs) @?= Just 'b'
+
+  , testCase "### BEGIN TEST - fromList size" $
+      size (fromList [(1,'a'),(2,'b')]) @?= 2
+  ]
+
+
 tests :: TestTree
-tests = testGroup "Dictionary" [ grp_empty , grp_insert , grp_lookup , grp_delete , grp_size]
+tests = testGroup "Dictionary" [ grp_empty , grp_insert , grp_lookup , grp_delete , grp_size , grp_fromToList]
