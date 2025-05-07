@@ -61,7 +61,7 @@ delete k (Node l k' v' r)
       in  (km, vm, Node lx' kx vx rx)
 inOrder :: BST k v -> [(k,v)]
 inOrder Empty = []
-inOrder (Node l k v _r) = inOrder l ++ [(k,v)]
+inOrder (Node l k v r) = inOrder l ++ [(k,v)] ++ inOrder r
 
 displayEntries :: (Show k, Show v) => BST k v -> String
 displayEntries = error "TODO: displayEntries"
