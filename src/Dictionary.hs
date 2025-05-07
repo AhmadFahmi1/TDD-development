@@ -21,7 +21,7 @@ empty :: Dictionary k v
 empty = Dict B.empty
 
 insert :: Ord k => k -> v -> Dictionary k v -> Dictionary k v
-insert _ _ _ = error "Dict.insert – stub"
+insert k v (Dict t) = Dict t
 
 lookup :: Ord k => k -> Dictionary k v -> Maybe v
 lookup k (Dict t) = B.lookup k t
