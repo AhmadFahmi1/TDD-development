@@ -86,12 +86,12 @@ rotateRight (Node (Node a x vx b) y vy c) =
 rotateRight t = t
 
 countIf :: (v -> Bool) -> BST k v -> Int
-countIf :: (v -> Bool) -> BST k v -> Int
 countIf _ Empty = 0
 countIf p (Node l _ v r) =
     (if p v then 1 else 0)
-  * countIf p l              
-  * countIf p r
+   countIf p l
+   countIf p r
+
 
 isBST :: Ord k => BST k v -> Bool
 isBST = error "TODO: isBST"
