@@ -21,7 +21,8 @@ empty :: Dictionary k v
 empty = Dict B.empty
 
 insert :: Ord k => k -> v -> Dictionary k v -> Dictionary k v
-insert k v (Dict t) = Dict t
+insert k v (Dict t) = Dict (B.insert k v t)
+
 
 lookup :: Ord k => k -> Dictionary k v -> Maybe v
 lookup k (Dict t) = B.lookup k t

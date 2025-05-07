@@ -6,7 +6,7 @@ module DictionarySpec (tests) where
 import Prelude hiding (lookup)
 import Test.Tasty
 import Test.Tasty.HUnit
-import Dictionary (Dictionary, empty, size, lookup, toList)
+import Dictionary
 
 grp_empty :: TestTree
 grp_empty = testGroup "empty"
