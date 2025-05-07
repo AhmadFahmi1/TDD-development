@@ -8,11 +8,10 @@ module BST
   , isBST, height
   ) where
 
-import Prelude
-  ( Show(..), Eq(..), Ord(..)
+import Prelude ( Show(..), Eq(..), Ord(..)
   , Bool(..), Int, String
   , Num(..), (.), error       
-  , Maybe(..)      
+  , Maybe(..) , otherwise      
   )
 
 data BST k v = Empty
@@ -23,7 +22,10 @@ empty :: BST k v
 empty = Empty
 
 insert :: Ord k => k -> v -> BST k v -> BST k v
-insert _ _ t = t
+insert k v Empty = Node Empty k v Empty
+insert k v (Node l k' v' r)
+  | k < k'    = Node (insert k v l) k' v' r
+  | otherwise = Node l k' v' r
 
 lookup :: Ord k => k -> BST k v -> Maybe v
 lookup _ _ = Nothing

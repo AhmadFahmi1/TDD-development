@@ -1,3 +1,7 @@
+[CmdletBinding()]
+param(
+    [string]$Message
+)
 
 $ErrorActionPreference = "Stop"
 
@@ -6,7 +10,7 @@ function Get-RepoRoot {
     while ($true) {
         if (Test-Path ".git" -PathType Container -ErrorAction SilentlyContinue) { return (Get-Location) }
         if (Test-Path "*.cabal" -PathType Leaf       -ErrorAction SilentlyContinue) { return (Get-Location) }
-        if ($Here.Path -eq (Split-Path $Here.Path -Parent)) { break }  
+        if ($Here.Path -eq (Split-Path $Here.Path -Parent)) { break }
         Set-Location ..
         $Here = Get-Location
     }
@@ -33,17 +37,24 @@ $TimeStamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
 "`n===== $TimeStamp =====" | Out-File -FilePath $LogFile -Append
 
-$cabalOut = cabal v2-test --project-file=./cabal.project --test-show-details=direct
+$cabalOut = cabal v2-test --test-show-details=direct
+$cabalOut | Tee-Object -FilePath $LogFile -Append
+$Status = $LASTEXITCODE
 
-$cabalOut  | Tee-Object -FilePath $LogFile -Append
-$Status    = $LASTEXITCODE
-
+# compute auto-message parts
 $CommitNo  = (git rev-list --count HEAD).Trim()
 $TestCount = (Select-String -Path $LogFile -Pattern '^### BEGIN TEST' | Measure-Object).Count
 $ImplFlag  = if ($Status -eq 0) { 1 } else { 0 }
 
+# decide final commit message
+if ($PSBoundParameters.ContainsKey('Message') -and $Message) {
+    $CommitMsg = $Message
+} else {
+    $CommitMsg = "commit $CommitNo  test $TestCount  implementation $ImplFlag"
+}
+
 git add -A
-git commit -m "commit $CommitNo  test $TestCount  implementation $ImplFlag"
+git commit -m $CommitMsg
 git push origin HEAD
 
 Set-Location $OriginalDir
