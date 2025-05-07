@@ -69,8 +69,13 @@ displayEntries =
   unlines . map (\(k,v) -> show k ++ " -> " ++ show v) . inOrder
 
 displayTree :: (Show k, Show v) => BST k v -> String
-displayTree (Node _ k v _) = show k ++ " " ++ show v ++ "\n"
-displayTree Empty = ""
+displayTree = go 0
+  where
+    go _ Empty = ""
+    go n (Node l k v r) =
+         go (n+4) r
+      ++ replicate n ' ' ++ show k ++ " " ++ show v ++ "\n"
+      ++ go (n+4) l
 
 rotateLeft, rotateRight :: BST k v -> BST k v
 rotateLeft  = error "TODO: rotateLeft"
