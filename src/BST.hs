@@ -12,7 +12,7 @@ import Prelude
    ( Show(..), Eq(..), Ord(..)
    , Bool(..), Int, String
    , Num(..), (.), error
-   , Maybe(..), otherwise
+   , Maybe(..), otherwise , maybe
    , (++) , (+), replicate, unlines, map, all, (&&)
    )
 
@@ -95,10 +95,15 @@ countIf p (Node l _ v r) =
 
 
 isBST :: Ord k => BST k v -> Bool
-isBST Empty = True
-isBST (Node l k _ r) =
-     all (\(k',_) -> k' < k) (inOrder l)
-  && all (\(k',_) -> k' > k) (inOrder r)
+isBST = go Nothing Nothing
+  where
+    go _  _  Empty              = True
+    go lo hi (Node l k _ r) =
+         maybe True (< k) lo
+      && maybe True (> k) hi
+      && go lo (Just k) l
+      && go (Just k) hi r
+
 
 
 height :: BST k v -> Int
