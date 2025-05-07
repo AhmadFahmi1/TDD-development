@@ -24,6 +24,7 @@ tests :: TestTree
 tests = testGroup "BST"
   [ grp_empty
   , grp_insert
+  , grp_lookup
   ]
 
 
@@ -48,3 +49,16 @@ grp_insert = testGroup "insert"
       in  length (inOrder (foldr (uncurry insert) empty pairs)) @?= 4
   ]
 
+grp_lookup :: TestTree
+grp_lookup = testGroup "lookup"
+  [ testCase "left branch" $
+      let t = foldr (uncurry insert) empty [(2,"root"),(1,"L")]
+      in  lookup 1 t @?= Just "L"
+
+  , testCase "right branch" $
+      let t = foldr (uncurry insert) empty [(2,"root"),(3,"R")]
+      in  lookup 3 t @?= Just "R"
+
+  , testCase "missing key" $
+      lookup 99 (insert 1 () empty) @?= Nothing
+  ]
