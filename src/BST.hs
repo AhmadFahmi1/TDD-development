@@ -20,19 +20,20 @@ data BST k v = Empty
              deriving (Eq, Show)
 
 empty :: BST k v
-empty = Node Empty (error "k") (error "v") Empty
+empty = Empty
 
 insert :: Ord k => k -> v -> BST k v -> BST k v
 insert = error "TODO: insert"
 
 lookup :: Ord k => k -> BST k v -> Maybe v
-lookup = error "TODO: lookup"
+lookup _ _ = Nothing
 
 delete :: Ord k => k -> BST k v -> BST k v
 delete = error "TODO: delete"
 
 inOrder :: BST k v -> [(k,v)]
-inOrder = error "TODO: inOrder"
+inOrder Empty = []
+inOrder _     = []
 
 displayEntries :: (Show k, Show v) => BST k v -> String
 displayEntries = error "TODO: displayEntries"
