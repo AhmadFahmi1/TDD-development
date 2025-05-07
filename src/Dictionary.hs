@@ -35,7 +35,8 @@ size (Dict t) = length (B.inOrder t)
 
 
 fromList :: Ord k => [(k,v)] -> Dictionary k v
-fromList _ = empty
+fromList = foldl (\d (k,v) -> insert k v d) empty
+
 
 toList :: Dictionary k v -> [(k,v)]
 toList (Dict t) = B.inOrder t
