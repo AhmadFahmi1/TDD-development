@@ -12,7 +12,7 @@ import Prelude
   ( Show(..), Eq(..), Ord(..)
   , Bool(..), Int, String
   , Num(..), (.), error
-  , Maybe(..), otherwise, maybe
+  , Maybe(..), otherwise, maybe , ($)
   , (++) , (+), replicate, unlines, map, all, (&&), max)
 
 data BST k v
@@ -25,12 +25,37 @@ empty = Empty
 
 
 insert :: Ord k => k -> v -> BST k v -> BST k v
-insert k v Empty
-  = Node Empty k v Empty
+insert k v Empty = Node Empty k v Empty
 insert k v (Node l k' v' r)
-  | k <  k'    = Node (insert k v l) k' v' r
-  | k >  k'    = Node l k' v' (insert k v r)
-  | otherwise  = Node l k  v  r 
+    | k < k'    = balance $ Node (insert k v l) k' v' r
+    | k > k'    = balance $ Node l k' v' (insert k v r)
+    | otherwise = Node l k v r
+ 
+
+-- rebalance a tree if one side is two taller than the other.
+balance :: BST k v -> BST k v
+balance t@(Node l k v r)
+  | hl == hr + 2
+  , Node _ _ _ lr <- l           -- definitely non‑empty
+  , height lr > height (leftSub l)
+  = rotateRight (Node (rotateLeft l) k v r)
+
+  | hr == hl + 2
+  , Node rl _ _ _ <- r
+  , height rl > height (rightSub r)
+  = rotateLeft  (Node l k v (rotateRight r))
+
+  | otherwise = t
+  where
+    hl = height l
+    hr = height r
+
+    leftSub  Empty            = Empty
+    leftSub  (Node ll _ _ _)  = ll
+    rightSub Empty            = Empty
+    rightSub (Node _ _ _ rr)  = rr
+balance t = t 
+
 
 
 lookup :: Ord k => k -> BST k v -> Maybe v
