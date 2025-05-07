@@ -28,6 +28,8 @@ tests = testGroup "BST"
   , grp_lookup
   , grp_delete
   , grp_inOrder
+  , grp_displayEntries
+
 
   ]
 
@@ -94,4 +96,17 @@ grp_inOrder = testGroup "inOrder"
 
   , testCase "### BEGIN TEST - inOrder empty list property" $
       inOrder (empty :: BST Int Char) @?= []
+  ]
+
+
+grp_displayEntries :: TestTree
+grp_displayEntries = testGroup "displayEntries"
+  [ testCase "contains arrow" $
+      "->" `elem` words (displayEntries (insert 1 'x' empty)) @? "missing arrow"
+
+  , testCase "### BEGIN TEST - includes key" $
+      "1" `elem` words (displayEntries (insert 1 'x' empty)) @? "missing key"
+
+  , testCase "### BEGIN TEST - newline terminated" $
+      last (displayEntries (insert 1 'x' empty)) @?= '\n'
   ]
