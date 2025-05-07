@@ -9,12 +9,11 @@ module BST
   ) where
 
 import Prelude
-   ( Show(..), Eq(..), Ord(..)
-   , Bool(..), Int, String
-   , Num(..), (.), error
-   , Maybe(..), otherwise , maybe
-   , (++) , (+), replicate, unlines, map, all, (&&)
-   )
+  ( Show(..), Eq(..), Ord(..)
+  , Bool(..), Int, String
+  , Num(..), (.), error
+  , Maybe(..), otherwise, maybe
+  , (++) , (+), replicate, unlines, map, all, (&&), max)
 
 data BST k v
   = Empty
@@ -104,9 +103,8 @@ isBST = go Nothing Nothing
       && go lo (Just k) l
       && go (Just k) hi r
 
-
-
 height :: BST k v -> Int
-height Empty = 0
-height (Node l _ _ r) = max (height l) (height r)
+height Empty               = 0
+height (Node l _ _ r)      = 1 + max (height l) (height r)
+
 
