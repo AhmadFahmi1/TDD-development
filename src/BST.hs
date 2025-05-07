@@ -10,7 +10,7 @@ module BST
 
 import Prelude
   ( Show(..), Eq(..), Ord(..)
-  , Bool(..), Int, String
+  , Bool(..), Int, String , (++)
   , Num(..), (.), error
   , Maybe(..), otherwise
   )
@@ -60,7 +60,8 @@ delete k (Node l k' v' r)
       let (km, vm, lx') = extractMin lx
       in  (km, vm, Node lx' kx vx rx)
 inOrder :: BST k v -> [(k,v)]
-inOrder = error "TODO: inOrder"
+inOrder Empty = []
+inOrder (Node l k v _r) = inOrder l ++ [(k,v)]
 
 displayEntries :: (Show k, Show v) => BST k v -> String
 displayEntries = error "TODO: displayEntries"
