@@ -35,7 +35,7 @@ tests = testGroup "BST"
   , grp_rotateRight
   , grp_countIf
   , grp_isBST 
-
+  , grp_height
 
   ]
 
@@ -181,4 +181,20 @@ grp_isBST = testGroup "isBST"
 
   , testCase "### BEGIN TEST - Empty is BST" $
       assertBool "" (isBST (empty :: BST Int Char))
+  ]
+
+
+
+grp_height :: TestTree
+grp_height = testGroup "height"
+  [ testCase "single node height == 1" $
+      height (insert 1 () empty) @?= 1
+
+  , testCase "### BEGIN TEST - balanced tree height" $
+      let t = foldr (uncurry insert) empty [(2,()),(1,()),(3,())]
+      in  height t @?= 2
+
+  , testCase "### BEGIN TEST - degenerate height n" $
+      let t = foldl (\acc k -> insert k () acc) empty [1::Int .. 5]
+      in  height t @?= 5
   ]

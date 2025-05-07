@@ -107,4 +107,5 @@ isBST = go Nothing Nothing
 
 
 height :: BST k v -> Int
-height = error "TODO: height"
+height _ = 0
+
