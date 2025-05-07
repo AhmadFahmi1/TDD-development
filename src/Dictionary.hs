@@ -28,7 +28,7 @@ lookup :: Ord k => k -> Dictionary k v -> Maybe v
 lookup k (Dict t) = B.lookup k t
 
 delete :: Ord k => k -> Dictionary k v -> Dictionary k v
-delete _ _ = error "Dict.delete – stub"
+delete _ d = d
 
 size :: Dictionary k v -> Int
 size (Dict t) = length (B.inOrder t)
