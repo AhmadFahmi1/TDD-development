@@ -29,6 +29,7 @@ tests = testGroup "BST"
   , grp_delete
   , grp_inOrder
   , grp_displayEntries
+  , grp_displayTree
 
 
   ]
@@ -109,4 +110,16 @@ grp_displayEntries = testGroup "displayEntries"
 
   , testCase "### BEGIN TEST - newline terminated" $
       last (displayEntries (insert 1 'x' empty)) @?= '\n'
+  ]
+
+
+grp_displayTree :: TestTree
+grp_displayTree = testGroup "displayTree"
+  [ testCase "single node format" $
+      displayTree (insert 1 "root" empty) @?= "1 \"root\"\n"
+
+  , testCase "### BEGIN TEST - has at least one indented line (right child)" $
+      let t  = foldr (uncurry insert) empty [(1,"a"),(2,"b")]
+          indented = any (isPrefixOf "    ") (lines (displayTree t))
+      in  assertBool "no indented line found" indented
   ]
