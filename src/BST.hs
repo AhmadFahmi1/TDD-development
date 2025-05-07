@@ -10,9 +10,9 @@ module BST
 
 import Prelude
   ( Show(..), Eq(..), Ord(..)
-  , Bool(..), Int, String , (++)
-  , Num(..), (.), error
-  , Maybe(..), otherwise
+  , Bool(..), Int, String
+  , Num(..), (.) , Maybe(..) , error
+  , (==), (<), (>), (++), replicate, unlines, map, otherwise
   )
 
 data BST k v
@@ -64,7 +64,7 @@ inOrder Empty = []
 inOrder (Node l k v r) = inOrder l ++ [(k,v)] ++ inOrder r
 
 displayEntries :: (Show k, Show v) => BST k v -> String
-displayEntries = error "TODO: displayEntries"
+displayEntries _ = "TODO\n"
 
 displayTree :: (Show k, Show v) => BST k v -> String
 displayTree = error "TODO: displayTree"
