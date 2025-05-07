@@ -31,6 +31,7 @@ tests = testGroup "BST"
   , grp_inOrder
   , grp_displayEntries
   , grp_displayTree
+  , grp_rotateLeft
 
 
   ]
@@ -123,4 +124,16 @@ grp_displayTree = testGroup "displayTree"
       let t  = foldr (uncurry insert) empty [(1,"a"),(2,"b")]
           indented = any (isPrefixOf "    ") (lines (displayTree t))
       in  assertBool "no indented line found" indented
+  ]
+
+
+
+grp_rotateLeft :: TestTree
+grp_rotateLeft = testGroup "rotateLeft"
+  [ testCase "rotateLeft preserves inOrder sequence" $
+      let t = foldr (uncurry insert) empty [(1,'a'),(2,'b'),(3,'c')]
+      in  inOrder t @?= inOrder (rotateLeft t)
+
+  , testCase "rotateLeft no‑op with leaf" $
+      rotateLeft (insert 1 () empty) @?= insert 1 () empty
   ]
