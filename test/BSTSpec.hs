@@ -21,4 +21,30 @@ grp_empty = testGroup "empty"
 
 
 tests :: TestTree
-tests = testGroup "BST" [ grp_empty ]
+tests = testGroup "BST"
+  [ grp_empty
+  , grp_insert
+  ]
+
+
+grp_insert :: TestTree
+grp_insert = testGroup "insert"
+  [ testCase "insert at root" $
+      let t = insert 1 "a" empty
+      in  lookup 1 t @?= Just "a"
+
+  , testCase "overwrite existing key" $
+      let t = insert 1 "b" $ insert 1 "a" empty
+      in  lookup 1 t @?= Just "b"
+
+  , testCase "ordered property root < right" $
+      let t = insert 2 'b' $ insert 1 'a' empty
+      in  case t of
+            Node _ k _ _ -> k @?= 1
+            _            -> assertFailure "not a Node"
+
+  , testCase "### BEGIN TEST - bulk insert builds expected size" $
+      let pairs = [(1,()),(2,()),(3,()),(4,())]
+      in  length (inOrder (foldr (uncurry insert) empty pairs)) @?= 4
+  ]
+
