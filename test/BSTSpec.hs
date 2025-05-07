@@ -34,6 +34,7 @@ tests = testGroup "BST"
   , grp_rotateLeft
   , grp_rotateRight
   , grp_countIf
+  , grp_isBST 
 
 
   ]
@@ -135,7 +136,7 @@ grp_rotateLeft = testGroup "rotateLeft"
       let t = foldr (uncurry insert) empty [(1,'a'),(2,'b'),(3,'c')]
       in  inOrder t @?= inOrder (rotateLeft t)
 
-  , testCase "rotateLeft no‑op with leaf" $
+  , testCase "rotateLeft no-op with leaf" $
       rotateLeft (insert 1 () empty) @?= insert 1 () empty
   ]
 
@@ -146,13 +147,10 @@ grp_rotateRight = testGroup "rotateRight"
       let t = foldr (uncurry insert) empty [(3,'c'),(2,'b'),(1,'a')]
       in  inOrder t @?= inOrder (rotateRight t)
 
-  , testCase "rotateRight no‑op with leaf" $
+  , testCase "rotateRight no-op with leaf" $
       rotateRight (insert 1 () empty) @?= insert 1 () empty
   ]
 
-----------------------------------------------------------------------
--- countIf
-----------------------------------------------------------------------
 
 grp_countIf :: TestTree
 grp_countIf = testGroup "countIf"
@@ -166,4 +164,21 @@ grp_countIf = testGroup "countIf"
   , testCase "### BEGIN TEST - all match" $
       let t = foldr (uncurry insert) empty [(1,5),(2,8)]
       in  countIf (const True) t @?= 2
+  ]
+
+
+
+grp_isBST :: TestTree
+grp_isBST = testGroup "isBST"
+  [ testProperty "insert always produces a BST" $
+      \(xs :: [(Int,Int)]) ->
+        let t = foldr (uncurry insert) empty xs
+        in  isBST t === True
+
+  , testCase "### BEGIN TEST - hand-built invalid tree fails" $
+      let bad = Node (Node Empty 2 () Empty) 1 () Empty
+      in  assertBool "should be invalid" (not (isBST bad))
+
+  , testCase "### BEGIN TEST - Empty is BST" $
+      assertBool "" (isBST (empty :: BST Int Char))
   ]
