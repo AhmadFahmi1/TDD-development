@@ -18,7 +18,7 @@ newtype Dictionary k v = Dict (B.BST k v)
   deriving (Show, Eq)
 
 empty :: Dictionary k v
-empty = Dict (error "BST.empty")
+empty = Dict B.empty
 
 insert :: Ord k => k -> v -> Dictionary k v -> Dictionary k v
 insert _ _ _ = error "Dict.insert – stub"
